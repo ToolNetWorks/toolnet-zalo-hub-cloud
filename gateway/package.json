@@ -1,0 +1,5 @@
+{
+  "name": "toolnet-zalo-gateway",
+  "private": true,
+  "type": "module"
+}

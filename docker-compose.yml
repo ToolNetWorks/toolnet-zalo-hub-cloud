@@ -1,0 +1,40 @@
+services:
+  zalo-hub:
+    build: .
+    container_name: toolnet-zalo-hub
+
+    restart: unless-stopped
+
+    init: true
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:3105:3105"
+
+    volumes:
+      - ./data:/app/data
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3105/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

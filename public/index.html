@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>ToolNet Zalo Hub</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: #152238;
+      font: 14px system-ui, sans-serif;
+    }
+    header {
+      background: #10203b;
+      color: white;
+      padding: 20px;
+    }
+    header h2 { margin: 0; }
+    header small { color: #a8b7cc; }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px;
+    }
+    section, .stat {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    h3 { margin-top: 0; }
+    input, select, button {
+      font: inherit;
+      border-radius: 8px;
+      padding: 11px;
+      margin: 4px 0;
+    }
+    input, select {
+      border: 1px solid #cbd5e1;
+      max-width: 100%;
+    }
+    button {
+      background: #0068ff;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; }
+    button.secondary { background: #475569; }
+    button.danger { background: #b91c1c; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat strong {
+      font-size: 28px;
+      display: block;
+    }
+    .item {
+      padding: 14px 0;
+      border-top: 1px solid #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+    .item button { margin-right: 6px; }
+    .muted { color: #64748b; }
+    .online { color: #15803d; }
+    .offline { color: #b45309; }
+    #qrImage {
+      width: 250px;
+      max-width: 100%;
+    }
+    #notice {
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    #newKey {
+      width: 100%;
+    }
+    #adminKey {
+      width: min(100%, 420px);
+    }
+    [hidden] { display: none !important; }
+
+    @media(max-width: 600px) {
+      main { padding: 10px; }
+      section, .stat { padding: 12px; }
+      .stat strong { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>ToolNet Zalo Hub</h2>
+    <small>Multi-Account API Gateway</small>
+  </header>
+
+  <main>
+    <section id="loginPanel">
+      <h3>Đăng nhập quản trị</h3>
+      <input id="adminKey" type="password"
+             autocomplete="off"
+             placeholder="Admin API Key">
+      <button id="loginBtn">Đăng nhập</button>
+    </section>
+
+    <p id="notice" role="status"></p>
+
+    <div id="dashboard" hidden>
+      <button id="refreshBtn">Làm mới</button>
+      <button id="logoutBtn" class="secondary">
+        Đăng xuất
+      </button>
+
+      <div class="grid">
+        <div class="stat">
+          Tổng tài khoản
+          <strong id="total">0</strong>
+        </div>
+        <div class="stat">
+          Online
+          <strong class="online" id="online">0</strong>
+        </div>
+        <div class="stat">
+          Chưa online
+          <strong id="offline">0</strong>
+        </div>
+      </div>
+
+      <section>
+        <h3>Thêm tài khoản Zalo</h3>
+
+        <input id="accountName"
+               placeholder="Tên quản lý tài khoản">
+
+        <button id="qrBtn">Tạo mã QR</button>
+
+        <div id="qrPanel" hidden>
+          <p id="qrStatus"></p>
+          <img id="qrImage"
+               alt="Mã QR đăng nhập Zalo"
+               hidden>
+        </div>
+      </section>
+
+      <section>
+        <h3>Danh sách Zalo con</h3>
+        <div id="accounts"></div>
+      </section>
+
+      <section>
+        <h3>Cấp API Key cho công cụ</h3>
+
+        <input id="toolName"
+               placeholder="Tên công cụ">
+
+        <select id="accountSelect"></select>
+
+        <p>
+          <label>
+            <input type="checkbox" id="scopeRead" checked>
+            Xem trạng thái
+          </label>
+          <label>
+            <input type="checkbox" id="scopeSend">
+            Gửi tin nhắn
+          </label>
+          <label>
+            <input type="checkbox" id="scopeReceive">
+            Nhận tin nhắn
+          </label>
+        </p>
+
+        <button id="createKeyBtn">Tạo API Key</button>
+
+        <div id="keyResult" hidden>
+          <p>Hãy sao chép key, chỉ hiển thị lần này.</p>
+          <input id="newKey" readonly>
+          <button id="copyKeyBtn">Sao chép</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Danh sách API Key</h3>
+        <div id="keys"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

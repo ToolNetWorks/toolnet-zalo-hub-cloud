@@ -1,0 +1,21 @@
+{
+  "name": "toolnet-zalo-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate:turso": "node src/migrate-turso.js",
+    "test": "node --experimental-test-module-mocks --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.0.0",
+    "zca-js": "2.4.0"
+  }
+}

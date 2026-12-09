@@ -1,0 +1,16 @@
+.env
+.git
+data
+node_modules
+*.log
+qr.png
+
+.env*
+.dev.vars*
+.git
+node_modules
+frontend
+gateway
+data
+*.key
+*.pem
